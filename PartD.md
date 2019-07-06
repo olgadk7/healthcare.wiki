@@ -1,2 +1,5 @@
 Some findings: 
-The price of generic drug is ALWAYS higher than the price of the brand drug equivalent.
+
+The price of generic drug is higher than the price of the brand drug equivalent in every state:
+
+[[images/brand:generic_cost_perstate.png]]
