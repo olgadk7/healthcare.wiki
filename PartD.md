@@ -1,9 +1,8 @@
 [[https://github.com/olgadk7/healthcare/blob/master/images/Screen%20Shot%202019-07-06%20at%208.39.20%20PM.png]]
 
-There are many problems in healthcare, which makes it a prime candidate for analytical intervention. When I read that Medicare Part D, the federal-government prescription drug subsidy, has been releasing its prescription data, I took the opportunity to get a closer look at potentially two of the healthcare stories isights to which this data: inflated drug prices and the opioid crisis. 
+There are many problems in healthcare, which makes it a prime candidate for analytical intervention. When I read that Medicare Part D, the federal-government prescription drug subsidy, has been releasing its prescription data, I took the opportunity to get a closer look at potentially two of the healthcare stories isights to which this data might contain: inflated drug prices and the opioid crisis. 
 
-The yearly data files consist of 2 datasets: the raw dataset assembled per a distinct combination of a doctor's and drug's name (about 25 million rows in 2017) and a summary table containing overall drug utilization, drug costs, and beneficiary counts in addition to beneficiary demographics. Although it's good practice to work with as unprocessed data as possible, at some point my SQLite database browser just couldn't handle any more data manipulations on 25m rows, so for now I resorted to work with the aggregated dataset. 
-
+The yearly data files consist of 2 datasets: the raw dataset assembled per a distinct combination of a doctor's and drug's name (about 25 million rows in 2017) and a summary table containing each doctors' prescription costs and claims record for groups such as brand/generic drugs, MAPD/PDP plans, low/non-low incomes, opioid/antibiotic/antipsychotic disorders, in addition to doctors' and their patients' demographic. Although it's good practice to work with as unprocessed data as possible, at some point my SQLite database browser just couldn't handle data manipulations on 25m rows, so for now I resorted to work with the aggregated dataset. 
 
 Some spending and volume findings, using 2015-2017 data: 
 
@@ -42,9 +41,14 @@ As such, cost per claim is always higher for brand:
 
 [[https://github.com/olgadk7/healthcare/blob/master/images/costs_per_claim.png]]
 
+
 Similarly:
 
 [[https://github.com/olgadk7/healthcare/blob/master/images/costs_per_claim_percentage.png]]
+
+
+Looking at the disorder groups, the volumes data is extremely skewed [ELABORATE]. If we take proportions such as cost per claim, cost per beneficiary and claim per beneficiary (below), it looks like doctors that prescribe more generic have more variability in their practice:
+[[https://github.com/olgadk7/healthcare/blob/master/images/opioid_costs_claim_bene.png]]
 
 
 
