@@ -1,4 +1,4 @@
-[[https://github.com/olgadk7/healthcare/blob/master/images/Screen%20Shot%202019-07-06%20at%208.39.20%20PM.png]]
+[[https://github.com/olgadk7/healthcare/blob/master/images/main.png]]
 
 There are many problems in healthcare, which makes it a prime candidate for analytical intervention. When I read that Medicare Part D, the federal-government prescription drug subsidy, has been releasing its prescription data, I took the opportunity to get a closer look at potentially two of the healthcare stories isights to which this data might contain: inflated drug prices and the opioid crisis. 
 
