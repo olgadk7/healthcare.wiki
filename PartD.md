@@ -25,11 +25,6 @@ This is the brand prescription pattern per state and per speciality:
 
 [[https://github.com/olgadk7/healthcare/blob/master/images/percentbrand,speciality.png]]
 
-For the most part, the brand prescription pattern is evenly distributed in practices of different sizes, except for an outlier cluster towards the higher end of the brand percentage. It seems that some doctors who prescribed a lot of brand are extremely popular:
-
-[[https://github.com/olgadk7/healthcare/blob/master/images/percentbrand,bene.png]]
-
-
 
 The thing about brand and generic drugs is: the cost is always higher yet the claim count is always lower, in every state and in every specialty:
 
@@ -39,13 +34,7 @@ The thing about brand and generic drugs is: the cost is always higher yet the cl
 
 As such, cost per claim is always higher for brand:
 
-[[https://github.com/olgadk7/healthcare/blob/master/images/costs_per_claim.png]]
-
-
-Similarly:
-
-[[https://github.com/olgadk7/healthcare/blob/master/images/costs_per_claim_percentage.png]]
-
+[[https://github.com/olgadk7/healthcare/blob/master/images/brandgeneric_costperclaim_countpercentage.png]]
 
 Looking at the disorder groups, the volumes data is extremely skewed [ELABORATE]. If we take proportions such as cost per claim, cost per beneficiary and claim per beneficiary (below), it looks like doctors that prescribe more generic have more variability in their practice:
 [[https://github.com/olgadk7/healthcare/blob/master/images/opioid_costs_claim_bene.png]]
