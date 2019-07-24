@@ -1,8 +1,10 @@
 [[https://github.com/olgadk7/healthcare/blob/master/images/main.png]]
 
-There are many problems in healthcare, which makes it a prime candidate for analytical intervention. When I read that Medicare Part D, the federal-government prescription drug subsidy, has been releasing its prescription data, I took the opportunity to get a closer look at potentially two of the healthcare stories isights to which this data might contain: inflated drug prices and the opioid crisis. 
+Healthcare is integral to the quality of life in a modern society, yet the United States is the sickest of the rich countries: the costs in the US health-care system are higher than in any other capitalist countries, but this does not lead to better outcomes - 39 countries have longer life expectancies. (Rosling, Hans. Factfulness)
 
-The yearly data files consist of 2 datasets: the raw dataset assembled per a distinct combination of a doctor's and drug's name (about 25 million rows in 2017) and a summary table containing each doctors' prescription costs and claims record for groups such as brand/generic drugs, MAPD/PDP plans, low/non-low incomes, opioid/antibiotic/antipsychotic disorders, in addition to doctors' and their patients' demographic. Although it's good practice to work with as unprocessed data as possible, at some point my SQLite database browser just couldn't handle data manipulations on 25m rows, so for now I resorted to work with the aggregated dataset. 
+This makes it a prime candidate for analytical intervention. In the last couple of years, Centers for Medicare and Medicaid Services (CMS) has been releasing some previously unaccessible data, including payments drug companies make to physicians (OpenPayments dataset), as well as, data on doctors’ medication choices in Medicare’s prescription drug program (Medicare Part D dataset). ProPublica has previously analyzed the OpenPayments data in conjunction with the prescription data, showing that doctors who received money from drug and device makers — even just a meal – are two to three times as likely to prescribe brand-name drugs than doctors who didn’t. So I took the opportunity to get a closer look at what else drives the prescription choices (and what might be inflating drug prices and the opioid crisis).
+
+The yearly data files consist of 2 datasets: the raw dataset assembled per a distinct combination of a doctor's and drug's name (about 25 million rows in 2017) and a summary table containing each doctors' prescription costs and claims record for groups such as brand/generic drugs, MAPD/PDP plans, low/non-low incomes, opioid/antibiotic/antipsychotic disorders, in addition to doctors' and their patients' demographic. Although it's good practice to work with as unprocessed data as possible, I was more interested in the demographic and utilization than pure transactions, so I chose to work with the aggregated dataset. 
 
 Some spending and volume findings, using 2015-2017 data: 
 
@@ -36,9 +38,21 @@ As such, cost per claim is always higher for brand:
 
 [[https://github.com/olgadk7/healthcare/blob/master/images/brandgeneric_costperclaim_countpercentage.png]]
 
-Looking at the disorder groups, the volumes data is extremely skewed [ELABORATE]. If we take proportions such as cost per claim, cost per beneficiary and claim per beneficiary (below), it looks like doctors that prescribe more generic have more variability in their practice:
+Looking at the disorder and demographic groups, most values cluster around 0 (distributions are extremely skewed, spreading thinly over the right tail). If we take proportions such as cost per claim, cost per beneficiary and claim per beneficiary (below), it looks like doctors that prescribe more generic have more variability in their practice:
 [[https://github.com/olgadk7/healthcare/blob/master/images/opioid_costs_claim_bene.png]]
 
+[[https://github.com/olgadk7/healthcare/blob/master/images/la_opioid_costs_claim_bene.png]]
+
+[[https://github.com/olgadk7/healthcare/blob/master/images/antibiotic_costs_claim_bene.png]]
+
+[[https://github.com/olgadk7/healthcare/blob/master/images/antipsych_costs_claim_bene.png]]
+
+[[https://github.com/olgadk7/healthcare/blob/master/images/income_costs_claim_bene.png]]
+
+[[https://github.com/olgadk7/healthcare/blob/master/images/insurance_costs_claim_bene.png]]
+
+These boxplots are great for spotting outliers. Collecting outliers from each group, we can say most hazardous prescriber live in Los Angeles, while the reasons they're outliers for are equally distributed, marginally led by the antipsychotic practice:   
+[[https://github.com/olgadk7/healthcare/blob/master/images/outliers.png]]
 
 
 There is a feature called risk that's sounds promising but doesn't actually look correlated with the percent prescribed brand:
