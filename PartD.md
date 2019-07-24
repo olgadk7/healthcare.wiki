@@ -8,13 +8,13 @@ The yearly data files consist of 2 datasets: the raw dataset assembled per a dis
 
 Some spending and volume findings, using 2015-2017 data: 
 
-- Amount of prescribing doctors rose by 2.67% on average
-- Total amount of brand prescription has fallen by 3.8% and total amount of generic has risen by 3.17% on average
-- Total spending has increased 8.04% on average
+- Amount of prescribing doctors rose by **2.67%** on average
+- Total amount of brand prescription has fallen by **3.8%** and total amount of generic has risen by **3.17%** on average
+- Total spending has increased **8.04%** on average (while average annual inflation rate is 3.22%)
 - Proportion of spending on brand drugs out of sum of brand and generic spending: constant 80%, while the proportion of brand drugs claims out of sum of brand and generic claims is 18%.
-- How much medicare could have saved if a generic drug was prescribed in every case a brand name was? $84,793,562,727 on average. 
+- How much medicare could have saved if a generic drug was prescribed in every case a brand name was? **$84,793,562,727** on average. 
 
-To be able to look at the data through the lenses of prescription patterns, I've created two variables:
+To be able to look at the data through the lenses of prescription patterns, as well as predict future patterns, I've created two variables:
 
 1. A binary whether overall a doctor prescribed more brand or generic. In 2017, 6.5% doctors prescribed more brand than generic in total. 
 2. A percentage a doctor prescribed brand. The majority of doctors prescribed 0 brand drugs, on average they prescribed 18% brand, and there is a suspicious outlier doctors that prescribed 100% drugs [EXPLORE]. To illustrate, this is how that distribution looks like:
@@ -51,14 +51,24 @@ Looking at the disorder and demographic groups, most values cluster around 0 (di
 
 [[https://github.com/olgadk7/healthcare/blob/master/images/insurance_costs_claim_bene.png]]
 
-These boxplots are great for spotting outliers. Collecting outliers from each group, we can say most hazardous prescriber live in Los Angeles, while the reasons they're outliers for are equally distributed, marginally led by the antipsychotic practice:   
+These boxplots are great for spotting **outliers**. Collecting outliers from each group, we can say most hazardous prescribers live in Los Angeles, while the reasons they're outliers for are equally distributed, marginally led by the antipsychotic practice:   
 [[https://github.com/olgadk7/healthcare/blob/master/images/outliers.png]]
 
-In terms of modeling, I fit the data to Linear Regression, Decision Tree, Random Forest and Ensemble's Voting Regressor. The latter slightly underperformed compared to Random Forest. When trying it again on top 20 features, performance did not change, which tells me the model is not biased. When I used only the engineered features, I got the best performance yet. This is how a single tree sees engineered features:
+In terms of modeling, I fit the data to Linear Regression, Decision Tree, Random Forest and Ensemble's Voting Regressor models. The latter slightly underperformed compared to Random Forest, which tells me the component models are not perfectly independent. When re-training on the top 20 features, performance did not change, which tells me the model is not biased. When I used only the engineered features, I got the best performance yet. Looking at the residual plots, however, all other models' and feature subsets had random distributions of fitted VS residual values, but engineered features had some quite clear patterns:
+[INSERT WHEN CONDA ENVIRONMENT IS FIXED]
+
+This is how a single tree sees engineered features importances ([good resolution](https://github.com/olgadk7/healthcare/blob/master/images/tree_engineered.png)):
 [[https://github.com/olgadk7/healthcare/blob/master/images/tree_engineered.png]]
 
+These are the features Random Forest deemed as most important (will put in a bar graph once conda environment is fixed):
+'pdp_drug_cost', 'lis_drug_cost','lis_claim_count', 'nonlis_claim_count', 
+'antipsych_drug_cost_ge65', 'nppes_provider_state_FL', 'beneficiary_age_65_74_count', 
+'antibiotic_cost_per_claim', 'antipsych_claim_per_bene_ge65', 'antibiotic_claim_per_bene', 
+'beneficiary_average_risk_score', 'total_day_supply', 'generic_cost_per_claim', 
+'antipsych_cost_per_claim_ge65', 'antipsych_cost_per_bene_ge65', 'total_day_supply_ge65', 
+'opioid_day_supply', 'nonlis_drug_cost', 'nppes_provider_city_NEWTON', 
+'la_opioid_prescriber_rate'
 
-There is a feature called risk that's sounds promising but doesn't actually look correlated with the percent prescribed brand:
-[[https://github.com/olgadk7/healthcare/blob/master/images/percentbrand%2Crisk.png]] 
+In the next steps, I would like to join the prescription dataset with other data, such as ([FDA's Drug Safety-related Labeling Changes](https://www.accessdata.fda.gov/scripts/cder/safetylabelingchanges/)).
 
 Notes on tech: DB Browser is great for initial exploration, but not best for feature engineering / modifying tables. 
