@@ -54,6 +54,9 @@ Looking at the disorder and demographic groups, most values cluster around 0 (di
 These boxplots are great for spotting outliers. Collecting outliers from each group, we can say most hazardous prescriber live in Los Angeles, while the reasons they're outliers for are equally distributed, marginally led by the antipsychotic practice:   
 [[https://github.com/olgadk7/healthcare/blob/master/images/outliers.png]]
 
+In terms of modeling, I fit the data to Linear Regression, Decision Tree, Random Forest and Ensemble's Voting Regressor. The latter slightly underperformed compared to Random Forest. When trying it again on top 20 features, performance did not change, which tells me the model is not biased. When I used only the engineered features, I got the best performance yet. This is how a single tree sees engineered features:
+[[https://github.com/olgadk7/healthcare/blob/master/images/tree_engineered.png]]
+
 
 There is a feature called risk that's sounds promising but doesn't actually look correlated with the percent prescribed brand:
 [[https://github.com/olgadk7/healthcare/blob/master/images/percentbrand%2Crisk.png]] 
