@@ -17,7 +17,7 @@ Some spending and volume findings, using 2015-2017 data:
 To be able to look at the data through the lenses of prescription patterns, as well as predict future patterns, I've created two variables:
 
 1. A binary whether overall a doctor prescribed more brand or generic. In 2017, 6.5% doctors prescribed more brand than generic in total. 
-2. A percentage a doctor prescribed brand. The majority of doctors prescribed 0 brand drugs, on average they prescribed 18% brand, and there is a suspicious outlier doctors that prescribed 100% drugs [EXPLORE]. To illustrate, this is how that distribution looks like:
+2. A percentage a doctor prescribed brand. The majority of doctors prescribed close to 0 brand drugs, on average they prescribed 18% brand, and there are 3479 doctors who only prescribed brand drugs - I'm going to add those to an outlier group to be examined after I look at the rest of the data. This is how that distribution of percent prescribed brand looks like:
 
 [[https://github.com/olgadk7/healthcare/blob/master/images/percentbrand,count2.png]]
 
@@ -54,6 +54,19 @@ Looking at the disorder and demographic groups, most values cluster around 0 (di
 These boxplots are great for spotting **outliers**. Collecting outliers from each group, we can say most hazardous prescribers live in Los Angeles, while the reasons they're outliers for are equally distributed, marginally led by the antipsychotic practice:   
 [[https://github.com/olgadk7/healthcare/blob/master/images/outliers.png]]
 
+The features most correlated to percentage brand prescribed among the outlier group are:
+```antibiotic_bene_count          -0.599175
+generic_drug_cost              -0.586127
+antibiotic_claim_count         -0.539969
+brand_claim_count              -0.533213
+opioid_bene_count              -0.492423
+antibiotic_cost_per_bene        0.040108
+lis_cost_per_claim              0.040718
+pdp_cost_per_claim              0.073475
+average_age_of_beneficiaries    0.230611
+nonlis_cost_per_claim           0.275322
+```
+
 In terms of modeling, I fit the data to Linear Regression, Decision Tree, Random Forest and Ensemble's Voting Regressor models. The latter slightly underperformed compared to Random Forest, which tells me the component models are not perfectly independent. When re-training on the top 20 features, performance did not change, which tells me the model is not biased. When I used only the engineered features, I got the best performance yet. Looking at the residual plots, however, all other models' and feature subsets had random distributions of fitted VS residual values, but engineered features had some quite clear patterns:
 [INSERT WHEN CONDA ENVIRONMENT IS FIXED]
 
@@ -69,10 +82,9 @@ If the answer to the first, root question is that the doctor’s costs per claim
 4. costs per claim for generic drugs are less than $61
 5. costs per claim for beneficiaries without a low-income subsidy are *more* than $213
 
-Sounds like we could get some diversity in questions we’re asking, i.e. expand the features selection.
+I could certainly get some diversity in questions the tree is asking, i.e. expand the features selection, but it sounds like a big decider here is who is picking up the bill. 
 
-
-These are the features Random Forest deemed as most important (will put in a bar graph once conda environment is fixed):
+These are the features that *Random Forest* deemed as most important (will put in a bar graph once conda environment is fixed):
 'pdp_drug_cost', 'lis_drug_cost','lis_claim_count', 'nonlis_claim_count', 
 'antipsych_drug_cost_ge65', 'nppes_provider_state_FL', 'beneficiary_age_65_74_count', 
 'antibiotic_cost_per_claim', 'antipsych_claim_per_bene_ge65', 'antibiotic_claim_per_bene', 
