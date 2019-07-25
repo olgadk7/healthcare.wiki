@@ -60,6 +60,18 @@ In terms of modeling, I fit the data to Linear Regression, Decision Tree, Random
 This is how a single tree sees engineered features importances ([good resolution](https://github.com/olgadk7/healthcare/blob/master/images/tree_engineered.png)):
 [[https://github.com/olgadk7/healthcare/blob/master/images/tree_engineered.png]]
 
+Let’s see how this tree makes predictions to estimate what kind of practice corresponds with doctors' preference for brand-name drugs. Starting at the root node (depth 0, at the top): the single best question we can ask is whether his costs per claim for beneficiaries without a low-income subsidy are *less* than 131 dollars. If it is, then you move down to the root’s left child node (depth 1, left) asking what are his costs per claim for generic drugs, as well as, what are his cost per claim for beneficiaries covered by a stand-alone prescription drug plan (as opposed to plans that cover drugs *and* health services) and generally decide that this doctor will be in the lower quartile of brand prescription percentage. 
+
+If the answer to the first, root question is that the doctor’s costs per claim for beneficiaries without a low-income subsidy are *more* than 131 dollars, then you move down to the root’s right child node and ask what are what are his costs per claim for generic drugs, as well as, his costs per claim for beneficiaries *with* a low-income subsidy and generally see that this would be a higher volume of brand prescription kind of practice. A doctor might even end up among the outlier brand prescribers, prescribing brand in 84% of all cases, which happened in almost 1 percent of sample population, if his:
+1. costs per claim for beneficiaries without a low-income subsidy are *more* than $131
+2. costs per claim for generic drugs are less than $675
+3. costs per claim for beneficiaries *with* a low-income subsidy are less than $158
+4. costs per claim for generic drugs are less than $61
+5. costs per claim for beneficiaries without a low-income subsidy are *more* than $213
+
+Sounds like we could get some diversity in questions we’re asking, i.e. expand the features selection.
+
+
 These are the features Random Forest deemed as most important (will put in a bar graph once conda environment is fixed):
 'pdp_drug_cost', 'lis_drug_cost','lis_claim_count', 'nonlis_claim_count', 
 'antipsych_drug_cost_ge65', 'nppes_provider_state_FL', 'beneficiary_age_65_74_count', 
