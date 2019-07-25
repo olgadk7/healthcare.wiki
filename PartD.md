@@ -98,6 +98,6 @@ These are the features that *Random Forest* deemed as most important (will put i
 'opioid_day_supply', 'nonlis_drug_cost', 'nppes_provider_city_NEWTON', 
 'la_opioid_prescriber_rate'
 
-In the next steps, I would like to join the prescription dataset with other data, such as ([FDA's Drug Safety-related Labeling Changes](https://www.accessdata.fda.gov/scripts/cder/safetylabelingchanges/)).
+In the next steps, I would like to join the prescription dataset with other data, such as ([FDA's Drug Safety-related Labeling Changes](https://www.accessdata.fda.gov/scripts/cder/safetylabelingchanges/)) or indeed, the prescription data for population at large, not just for those enrolled at Medicare PartD, which would allow further investigation into the income inequality hypothesis.
 
-Notes on tech: DB Browser is great for initial exploration, but not best for feature engineering / modifying tables. 
+This research did not find any considerable insights in terms of what drives drug prices or the opioid crises, but my hunch is, as with other public health accomplishments in human history, such as antibiotics and public sanitation (sewer systems and chlorinated water), the new improvements will come from social infrastructure reforms with an across-the-board effect on diseases and disorders.
