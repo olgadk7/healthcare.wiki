@@ -51,8 +51,12 @@ Looking at the disorder and demographic groups, most values cluster around 0 (di
 
 [[https://github.com/olgadk7/healthcare/blob/master/images/insurance_costs_claim_bene.png]]
 
-These boxplots are great for spotting **outliers**. Collecting outliers from each group, we can say most hazardous prescribers live in Los Angeles, while the reasons they're outliers for are equally distributed, marginally led by the antipsychotic practice:   
+These boxplots are great for spotting **outliers**. Collecting outliers from each group, we can say that prescribers with highest prescribing proportions live in Los Angeles, while the reasons they're outliers for are equally distributed, marginally led by the antipsychotic practice:   
 [[https://github.com/olgadk7/healthcare/blob/master/images/outliers.png]]
+
+In terms of states, 
+[[https://github.com/olgadk7/healthcare/blob/master/images/outliers_states.png]]
+
 
 The features most correlated to percentage brand prescribed among the outlier group are:
 ```antibiotic_bene_count          -0.599175
