@@ -55,6 +55,7 @@ These boxplots are great for spotting **outliers**. Collecting outliers from eac
 [[https://github.com/olgadk7/healthcare/blob/master/images/outliers.png]]
 
 In terms of states, 
+
 [[https://github.com/olgadk7/healthcare/blob/master/images/outliers_states.png]]
 
 
