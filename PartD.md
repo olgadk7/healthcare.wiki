@@ -59,8 +59,9 @@ In terms of states,
 [[https://github.com/olgadk7/healthcare/blob/master/images/outliers_states.png]]
 
 
-The features most correlated to percentage brand prescribed among the outlier group are:
-```antibiotic_bene_count          -0.599175
+The top 10 features most correlated to percentage brand prescribed among the outlier group are:
+```
+antibiotic_bene_count          -0.599175
 generic_drug_cost              -0.586127
 antibiotic_claim_count         -0.539969
 brand_claim_count              -0.533213
@@ -81,10 +82,10 @@ This is how a single tree sees engineered features importances ([good resolution
 Let’s see how this tree makes predictions to estimate what kind of practice corresponds with doctors' preference for brand-name drugs. Starting at the root node (depth 0, at the top): the single best question we can ask is whether his costs per claim for beneficiaries without a low-income subsidy are *less* than 131 dollars. If it is, then you move down to the root’s left child node (depth 1, left) asking what are his costs per claim for generic drugs, as well as, what are his cost per claim for beneficiaries covered by a stand-alone prescription drug plan (as opposed to plans that cover drugs *and* health services) and generally decide that this doctor will be in the lower quartile of brand prescription percentage. 
 
 If the answer to the first, root question is that the doctor’s costs per claim for beneficiaries without a low-income subsidy are *more* than 131 dollars, then you move down to the root’s right child node and ask what are what are his costs per claim for generic drugs, as well as, his costs per claim for beneficiaries *with* a low-income subsidy and generally see that this would be a higher volume of brand prescription kind of practice. A doctor might even end up among the outlier brand prescribers, prescribing brand in 84% of all cases, which happened in almost 1 percent of sample population, if his:
-1. costs per claim for beneficiaries without a low-income subsidy are *more* than $131
-2. costs per claim for generic drugs are less than $675
-3. costs per claim for beneficiaries *with* a low-income subsidy are less than $158
-4. costs per claim for generic drugs are less than $61
+1. costs per claim for beneficiaries without a low-income subsidy are *more* than $131 AND
+2. costs per claim for generic drugs are less than $675 AND
+3. costs per claim for beneficiaries *with* a low-income subsidy are less than $158 AND
+4. costs per claim for generic drugs are less than $61 AND
 5. costs per claim for beneficiaries without a low-income subsidy are *more* than $213
 
 I could certainly get some diversity in questions the tree is asking, i.e. expand the features selection, but it sounds like a big decider here is who is picking up the bill. 
@@ -97,6 +98,8 @@ These are the features that *Random Forest* deemed as most important (will put i
 'antipsych_cost_per_claim_ge65', 'antipsych_cost_per_bene_ge65', 'total_day_supply_ge65', 
 'opioid_day_supply', 'nonlis_drug_cost', 'nppes_provider_city_NEWTON', 
 'la_opioid_prescriber_rate'
+
+We cannot say, however, whether the relationship between these predictors and the dependent variable is positive or negative, like we can in linear models. An ensemble of decision trees can have arbitrary complex rules for each feature, as we saw above. Lastly, feature importance is an artifact of a model, not an underlying dataset, i.e. it can work in a different way under different conditions. 
 
 In the next steps, I would like to join the prescription dataset with other data, such as ([FDA's Drug Safety-related Labeling Changes](https://www.accessdata.fda.gov/scripts/cder/safetylabelingchanges/)) or indeed, the prescription data for population at large, not just for those enrolled at Medicare PartD, which would allow further investigation into the income inequality hypothesis.
 
