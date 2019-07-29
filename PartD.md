@@ -17,7 +17,7 @@ Some spending and volume findings, using 2015-2017 data:
 To be able to look at the data through the lenses of prescription patterns, as well as predict future patterns, I've created two variables:
 
 1. A binary whether overall a doctor prescribed more brand or generic. In 2017, 6.5% doctors prescribed more brand than generic in total. 
-2. A percentage a doctor prescribed brand. The majority of doctors prescribed close to 0 brand drugs, on average they prescribed 18% brand, and there are 3479 doctors who only prescribed brand drugs - I'm going to add those to an outlier group to be examined after I look at the rest of the data. This is how that distribution of percent prescribed brand looks like:
+2. A percentage a doctor prescribed brand. The majority of doctors prescribed close to 0 brand drugs - I'm dropping those as this group is not the focus of the analysis. On average doctors prescribed 18% brand, and there are 3479 doctors who only prescribed brand drugs to be examined after I look at the rest of the data. This is how the distribution of percent prescribed brand looks like:
 
 [[https://github.com/olgadk7/healthcare/blob/master/images/percentbrand,count2.png]]
 
