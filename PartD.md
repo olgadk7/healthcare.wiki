@@ -4,7 +4,7 @@ Healthcare is integral to the quality of life in a modern society, yet the Unite
 
 This makes it a prime candidate for analytical intervention. In the last couple of years, Centers for Medicare and Medicaid Services (CMS) has been releasing some previously unaccessible data, including payments drug companies make to physicians ([OpenPayments dataset](https://www.cms.gov/OpenPayments/Explore-the-Data/Dataset-Downloads.html)), as well as doctors’ medication choices in Medicare’s prescription drug program ([Medicare Part D dataset](https://www.cms.gov/Research-Statistics-Data-and-Systems/Statistics-Trends-and-Reports/Medicare-Provider-Charge-Data/Part-D-Prescriber.html)). ProPublica has previously analyzed the OpenPayments data in conjunction with the prescription data, showing that doctors who received money from drug and device makers — even just a meal – are two to three times as likely to prescribe brand-name drugs than doctors who didn’t. So I took the opportunity to get a closer look at what else drives the prescription choices (and what might be inflating drug prices and the opioid crisis).
 
-The yearly data files consist of 2 datasets: the raw dataset assembled per a distinct combination of a doctor's and drug's name (about 25 million rows in 2017) and a summary table containing each doctors' prescription costs and claims record for groups such as brand/generic drugs, MAPD/PDP plans, low/non-low incomes, opioid/antibiotic/antipsychotic disorders, in addition to doctors' and their patients' demographic. Although it's good practice to work with as unprocessed data as possible, I was more interested in the demographic and utilization than pure transactions, so I chose to work with the aggregated dataset. 
+The yearly data files consist of 2 datasets: the raw dataset assembled per a distinct combination of a doctor's and drug's name (about 25 million rows in 2017) and a summary table containing each doctors' prescription costs and claims record for groups such as brand/generic drugs, insurance plans, low/non-low incomes, opioid/antibiotic/antipsychotic disorders, in addition to doctors' and their patients' demographic. Although it's good practice to work with as unprocessed data as possible, I was more interested in the demographic and utilization than pure transactions, so I chose to work with the aggregated dataset. 
 
 Some spending and volume findings, using 2015-2017 data: 
 
@@ -17,61 +17,46 @@ Some spending and volume findings, using 2015-2017 data:
 To be able to look at the data through the lenses of prescription patterns, as well as predict future patterns, I've created two variables:
 
 1. A binary whether overall a doctor prescribed more brand or generic. In 2017, 6.5% doctors prescribed more brand than generic in total. 
-2. A percentage a doctor prescribed brand. The majority of doctors prescribed close to 0 brand drugs - I'm dropping those as this group is not the focus of the analysis. On average doctors prescribed 18% brand, and there are 3479 doctors who only prescribed brand drugs to be examined after I look at the rest of the data. This is how the distribution of percent prescribed brand looks like:
+2. Percentage a doctor prescribed brand. The majority of doctors prescribed close to 0 brand drugs - I'm dropping those as this group is not the focus of the analysis. On average doctors prescribed 18% brand, and there are 3479 doctors who only prescribed brand drugs. This is how the distribution of percent prescribed brand looks like:
 
 [[https://github.com/olgadk7/healthcare/blob/master/images/percentbrand,count2.png]]
 
-This is the brand prescription pattern per state and per speciality:
 
-[[https://github.com/olgadk7/healthcare/blob/master/images/percentbrand,state.png]]
+To better understand the costs and counts every doctor prescribed, it helps to use a cost per claim proportion. 
+This is how brand and generic costs per claim are distributed:
 
-[[https://github.com/olgadk7/healthcare/blob/master/images/percentbrand,speciality.png]]
+[[https://github.com/olgadk7/healthcare/blob/master/images/distribution_costperclaim.png]]
 
 
-The thing about brand and generic drugs is: the cost is always higher yet the claim count is always lower, in every state and in every specialty:
+Across the country, brand cost per claim are on average 17 higher than generic cost per claim.
 
-[[https://github.com/olgadk7/healthcare/blob/master/images/costs_claims_state.png]]
+[[https://github.com/olgadk7/healthcare/blob/master/images/costperclaim,state.png]]
 
-(costs and claims per specialty is a really ugly chart, so I'm skipping it.)
 
-As such, cost per claim is always higher for brand:
+Looking at the disorder and demographic groups, most values cluster around 0 (distributions are extremely skewed, spreading thinly over the right tail). If we look at boxplots of proportions (cost per claim, cost per beneficiary and claim per beneficiary), it's easy to spot some **outliers**. Having collected close to 200 outliers from each group, we can tell what they practice, where they live and, why they are an outlier:
+  
+[[https://github.com/olgadk7/healthcare/blob/master/images/outliers3together.png]]
 
-[[https://github.com/olgadk7/healthcare/blob/master/images/brandgeneric_costperclaim_countpercentage.png]]
-
-Looking at the disorder and demographic groups, most values cluster around 0 (distributions are extremely skewed, spreading thinly over the right tail). If we take proportions such as cost per claim, cost per beneficiary and claim per beneficiary (below), it looks like doctors that prescribe more generic have more variability in their practice:
-[[https://github.com/olgadk7/healthcare/blob/master/images/opioid_costs_claim_bene.png]]
-
-[[https://github.com/olgadk7/healthcare/blob/master/images/la_opioid_costs_claim_bene.png]]
-
-[[https://github.com/olgadk7/healthcare/blob/master/images/antibiotic_costs_claim_bene.png]]
-
-[[https://github.com/olgadk7/healthcare/blob/master/images/antipsych_costs_claim_bene.png]]
-
-[[https://github.com/olgadk7/healthcare/blob/master/images/income_costs_claim_bene.png]]
-
-[[https://github.com/olgadk7/healthcare/blob/master/images/insurance_costs_claim_bene.png]]
-
-These boxplots are great for spotting **outliers**. Collecting outliers from each group, we can say that prescribers with highest prescribing proportions live in Los Angeles, while the reasons they're outliers for are equally distributed, marginally led by the antipsychotic practice:   
-[[https://github.com/olgadk7/healthcare/blob/master/images/outliers.png]]
-
-In terms of states, 
-
-[[https://github.com/olgadk7/healthcare/blob/master/images/outliers_states.png]]
-
+An outlier doctor's average prescription costs $320, it can go up to $6500. The average claim among non-outliers is $30, and $3500 is as high as it will go. That's for generic prescription; for brand prescription, you can expect to pay at least $77 and up to $52k at an outlier doctors office. The minimum claim among non-outliers is $1, and the maximum is $30k. Non-outliers' average patients' age is as old as 94 years old. Outliers' patient don't treat patients above 88.. Outliers also tend to have patients with higher risk scores.
 
 The top 10 features most correlated to percentage brand prescribed among the outlier group are:
 ```
-antibiotic_bene_count          -0.599175
-generic_drug_cost              -0.586127
-antibiotic_claim_count         -0.539969
-brand_claim_count              -0.533213
-opioid_bene_count              -0.492423
-antibiotic_cost_per_bene        0.040108
-lis_cost_per_claim              0.040718
-pdp_cost_per_claim              0.073475
-average_age_of_beneficiaries    0.230611
-nonlis_cost_per_claim           0.275322
+nonlis_cost_per_claim             0.576560
+pdp_cost_per_claim                0.484523
+la_opioid_prescriber_rate        -0.454956
+opioid_claim_per_bene            -0.431869
+opioid_prescriber_rate           -0.364436
+la_opioid_claim_per_bene         -0.364383
+average_age_of_beneficiaries     -0.334875
+lis_cost_per_claim                0.283848
+antibiotic_cost_per_bene          0.024989
+beneficiary_average_risk_score    0.022957
 ```
+
+
+
+I was able to identify 6 doctors who made it to the outlier group for more than 2 reasons. 
+
 
 In terms of modeling, I fit the data to Linear Regression, Decision Tree, Random Forest and Ensemble's Voting Regressor models. The latter slightly underperformed compared to Random Forest, which tells me the component models are not perfectly independent. When re-training on the top 20 features, performance did not change, which tells me the model is not biased. When I used only the engineered features, I got the best performance yet. Looking at the residual plots, however, all other models' and feature subsets had random distributions of fitted VS residual values, but engineered features had some quite clear patterns:
 [INSERT WHEN CONDA ENVIRONMENT IS FIXED]
