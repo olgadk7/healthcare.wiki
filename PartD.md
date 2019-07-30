@@ -58,8 +58,7 @@ beneficiary_average_risk_score    0.022957
 I was able to identify 6 doctors who made it to the outlier group for more than 2 reasons. 
 
 
-In terms of modeling, I fit the data to Linear Regression, Decision Tree, Random Forest and Ensemble's Voting Regressor models. The latter slightly underperformed compared to Random Forest, which tells me the component models are not perfectly independent. When re-training on the top 20 features, performance did not change, which tells me the model is not biased. When I used only the engineered features, I got the best performance yet. Looking at the residual plots, however, all other models' and feature subsets had random distributions of fitted VS residual values, but engineered features had some quite clear patterns:
-[INSERT WHEN CONDA ENVIRONMENT IS FIXED]
+In terms of modeling, I fit the data to Linear Regression, Decision Tree, Random Forest and Ensemble's Voting Regressor models. The latter slightly underperformed compared to Random Forest, which tells me the component models are not perfectly independent. When re-training on the top 20 features, performance did not change, which tells me the model is not biased. When I used only the engineered features, I got the best performance yet. Looking at the residual plots, however, all other models' and feature subsets had random distributions of fitted VS residual values, but engineered features had some quite clear patterns.
 
 This is how a single tree sees engineered features importances ([good resolution](https://github.com/olgadk7/healthcare/blob/master/images/tree_engineered.png)):
 [[https://github.com/olgadk7/healthcare/blob/master/images/tree_engineered.png]]
@@ -75,7 +74,7 @@ If the answer to the first, root question is that the doctor’s costs per claim
 
 I could certainly get some diversity in questions the tree is asking, i.e. expand the features selection, but it sounds like a big decider here is who is picking up the bill. 
 
-These are the features that *Random Forest* deemed as most important (will put in a bar graph once conda environment is fixed):
+These are the features that *Random Forest* deemed as most important:
 'pdp_drug_cost', 'lis_drug_cost','lis_claim_count', 'nonlis_claim_count', 
 'antipsych_drug_cost_ge65', 'nppes_provider_state_FL', 'beneficiary_age_65_74_count', 
 'antibiotic_cost_per_claim', 'antipsych_claim_per_bene_ge65', 'antibiotic_claim_per_bene', 
