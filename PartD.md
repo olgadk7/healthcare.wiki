@@ -8,16 +8,16 @@ The yearly data files consist of 2 datasets: the raw dataset assembled per a dis
 
 Some spending and volume findings, using 2015-2017 data: 
 
-- Amount of prescribing doctors rose by **2.67%** on average
-- Total amount of brand prescription has fallen by **3.8%** and total amount of generic has risen by **3.17%** on average
-- Total spending has increased **8.04%** on average (while average annual inflation rate is 3.22%)
+- Amount of prescribing doctors rose by almost **3%** on average
+- Total amount of brand prescription has fallen by almost **4%** and total amount of generic has risen by **3%** on average
+- Total spending has increased **8%** on average (while average annual inflation rate is 3.2%)
 - Proportion of spending on brand drugs out of sum of brand and generic spending: constant 80%, while the proportion of brand drugs claims out of sum of brand and generic claims is 18%.
-- How much medicare could have saved if a generic drug was prescribed in every case a brand name was? **$84,793,562,727** on average. 
+- How much medicare could have saved if a generic drug was prescribed in every case a brand name was? Almost **$85** on average. 
 
 To be able to look at the data through the lenses of prescription patterns, as well as predict future patterns, I've created two variables:
 
 1. A binary whether overall a doctor prescribed more brand or generic. In 2017, 6.5% doctors prescribed more brand than generic in total. 
-2. Percentage a doctor prescribed brand. The majority of doctors prescribed close to 0 brand drugs - I'm dropping those as this group is not the focus of the analysis. On average doctors prescribed 18% brand, and there are 3479 doctors who only prescribed brand drugs. This is how the distribution of percent prescribed brand looks like:
+2. Percentage a doctor prescribed brand. The majority of doctors prescribed close to 0 brand drugs - I'm dropping those as this group is not the focus of the analysis. On average doctors prescribed 18% brand, and there are 3,500 doctors who only prescribed brand drugs. This is how the distribution of percent prescribed brand looks like:
 
 [[https://github.com/olgadk7/healthcare/blob/master/images/percentbrand,count2.png]]
 
