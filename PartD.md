@@ -6,24 +6,23 @@ This makes it a prime candidate for analytical intervention. In the last couple 
 
 The yearly data files consist of 2 datasets: the raw dataset assembled per a distinct combination of a doctor's and drug's name (about 25 million rows in 2017) and a summary table containing each doctors' prescription costs and claims record for groups such as brand/generic drugs, insurance plans, low/non-low incomes, opioid/antibiotic/antipsychotic disorders, in addition to doctors' and their patients' demographic. Although it's good practice to work with as unprocessed data as possible, I was more interested in the demographic and utilization than pure transactions, so I chose to work with the aggregated dataset. 
 
-Some spending and volume findings, using 2015-2017 data: 
+After wrangling the data from 2015 to 2017 into my own dataset using a DB Browser for SQLite, here are the spending and volume highlights I found:
 
 - Amount of prescribing doctors rose by almost **3%** on average
 - Total amount of brand prescription has fallen by almost **4%** and total amount of generic has risen by **3%** on average
 - Total spending has increased **8%** on average (while average annual inflation rate is 3.2%)
 - Proportion of spending on brand drugs out of sum of brand and generic spending: constant 80%, while the proportion of brand drugs claims out of sum of brand and generic claims is 18%.
-- How much medicare could have saved if a generic drug was prescribed in every case a brand name was? Almost **$85** on average. 
+- How much medicare could have saved if a generic drug was prescribed in every case a brand name was? Almost **$85 billion** on average. 
 
 To be able to look at the data through the lenses of prescription patterns, as well as predict future patterns, I've created two variables:
 
 1. A binary whether overall a doctor prescribed more brand or generic. In 2017, 6.5% doctors prescribed more brand than generic in total. 
-2. Percentage a doctor prescribed brand. The majority of doctors prescribed close to 0 brand drugs - I'm dropping those as this group is not the focus of the analysis. On average doctors prescribed 18% brand, and there are 3,500 doctors who only prescribed brand drugs. This is how the distribution of percent prescribed brand looks like:
+2. Percentage a doctor prescribed brand. The majority of doctors prescribed close to 0 brand drugs - I'm dropping those as this group is not the focus of the analysis. On average doctors prescribed 18% brand, and there are 3,500 doctors who only prescribed brand drugs. This is what the distribution of percent prescribed brand looks like:
 
 [[https://github.com/olgadk7/healthcare/blob/master/images/percentbrand,count2.png]]
 
 
-To better understand the costs and counts every doctor prescribed, it helps to use a cost per claim proportion. 
-This is how brand and generic costs per claim are distributed:
+To better understand the costs and counts every doctor prescribed, it helps to use a cost per claim proportion. This is how brand and generic costs per claim are distributed:
 
 [[https://github.com/olgadk7/healthcare/blob/master/images/distribution_costperclaim.png]]
 
@@ -53,8 +52,6 @@ antibiotic_cost_per_bene          0.024989
 beneficiary_average_risk_score    0.022957
 ```
 
-
-
 I was able to identify 6 doctors who made it to the outlier group for more than 2 reasons. 
 
 
@@ -81,7 +78,7 @@ These are the features that *Random Forest* deemed as most important:
 'beneficiary_average_risk_score', 'total_day_supply', 'generic_cost_per_claim', 
 'antipsych_cost_per_claim_ge65', 'antipsych_cost_per_bene_ge65', 'total_day_supply_ge65', 
 'opioid_day_supply', 'nonlis_drug_cost', 'nppes_provider_city_NEWTON', 
-'la_opioid_prescriber_rate'
+'la_opioid_prescriber_rate'.
 
 We cannot say, however, whether the relationship between these predictors and the dependent variable is positive or negative, like we can in linear models. An ensemble of decision trees can have arbitrary complex rules for each feature, as we saw above. Lastly, feature importance is an artifact of a model, not an underlying dataset, i.e. it can work in a different way under different conditions. 
 
